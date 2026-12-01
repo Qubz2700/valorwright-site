@@ -1,6 +1,6 @@
 # Valorwright Games
 
-Static website for Valorwright Games LLC, a 100% veteran-owned indie studio in Texas, USA. Built as plain HTML and CSS for GitHub Pages and the custom domain valorwright.com.
+Static website for Valorwright Games LLC, a 100% veteran-owned game studio in Texas, USA. Built as plain HTML and CSS for GitHub Pages and the custom domain valorwright.com.
 
 No build step. No analytics. Fonts are self-hosted.
 
@@ -18,8 +18,10 @@ Root-relative links (`/dna-forge/`, `/css/styles.css`) need a server. Opening th
 
 ## Before launch
 
-- Create the mailbox `contact@valorwright.com`, or replace that address everywhere it appears.
+- Studio email is `dwayne@valorwright.com`.
 - Read the assumptions comment at the top of `privacy/index.html` and edit the policy so it matches the shipping game.
 - GitHub Pages is not enabled in this repository. Publishing and DNS steps belong in the pull request that added the site.
 
 Cinzel and Source Sans 3 are included under the SIL Open Font License. See `fonts/OFL-Cinzel.txt` and `fonts/OFL-SourceSans3.txt`.
+
+`assets/google-play-badge.png` is Google's official "Get it on Google Play" badge. Do not crop, recolor, or edit that file.
