@@ -1,6 +1,7 @@
 /* Valorwright Games — studio site
    Palette: navy, brass, and steel, with the gold-and-silver infinity mark.
-   Cinzel and Source Sans 3 are self-hosted (SIL OFL). No third-party requests. */
+   Cinzel and Source Sans 3 are self-hosted (SIL OFL).
+   The mailing list posts to MailerLite only after someone joins. */
 
 @font-face {
   font-family: "Cinzel";
@@ -301,13 +302,8 @@ nav a[aria-current="page"] {
   box-shadow: 0 0 12px var(--cyan);
 }
 
-.game-card a {
-  display: grid;
-  gap: 1.1rem;
-  align-items: center;
+.game-card {
   padding: 1.1rem;
-  text-decoration: none;
-  color: inherit;
   background:
     linear-gradient(#10243c, #0d1c30) padding-box,
     linear-gradient(120deg, #1ec8ff, #ff9a3c 55%, #ffd56a) border-box;
@@ -317,10 +313,16 @@ nav a[aria-current="page"] {
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.game-card a:hover {
+.game-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 0 28px rgba(80, 210, 255, 0.28), 0 18px 36px rgba(0, 8, 24, 0.45);
-  color: inherit;
+}
+
+.card-feature-link {
+  display: block;
+  margin-bottom: 1.1rem;
+  line-height: 0;
+  text-decoration: none;
 }
 
 .game-card .card-feature {
@@ -379,7 +381,22 @@ nav a[aria-current="page"] {
   letter-spacing: 0.04em;
 }
 
-.game-card a:hover .cta {
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.15rem;
+  margin: 0.85rem 0 0;
+}
+
+.card-actions .cta {
+  margin: 0;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.card-actions a:hover {
   text-decoration: underline;
   text-underline-offset: 0.16em;
 }
@@ -691,6 +708,153 @@ body.page-game {
   margin: 2rem 0 0;
 }
 
+/* Official Google Play badge. The file is unmodified and already includes
+   almost all of the required clear space (one quarter of the badge height).
+   The link margin keeps neighboring content outside that space. */
+.play-badge {
+  margin-top: 1.35rem;
+}
+
+.play-badge a {
+  display: inline-block;
+  max-width: calc(100% - 0.8rem);
+  margin: 0.4rem;
+  line-height: 0;
+}
+
+.play-badge img {
+  display: block;
+  width: 13.5rem;
+  max-width: 100%;
+  height: auto;
+}
+
+.list-band {
+  border-top: 1px solid var(--line);
+}
+
+.list-copy {
+  max-width: 34rem;
+  margin: 0 auto 1.1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.signup-form {
+  max-width: 32rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.signup-form label {
+  display: block;
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.signup-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.signup-row input,
+.signup-row button {
+  font: inherit;
+  min-height: 2.75rem;
+}
+
+.signup-row input {
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(126, 231, 255, 0.55);
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.signup-row button {
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  border: 2px solid var(--brass);
+  background: var(--brass);
+  color: #071018;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.signup-row button:hover {
+  border-color: #fff1c9;
+  background: #fff1c9;
+}
+
+.signup-row button:disabled {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+.signup-status {
+  min-height: 1.4em;
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+}
+
+.game-main .list-copy,
+.game-main .signup-status {
+  color: var(--lab-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.social {
+  margin-top: 0.95rem;
+}
+
+.social ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--steel);
+  text-decoration: none;
+}
+
+.social a:hover {
+  color: var(--brass);
+  border-color: var(--brass);
+}
+
+.social svg {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
 /* Privacy and 404 */
 .page-head {
   padding: 2rem 0 0.5rem;
@@ -779,6 +943,23 @@ body.page-game {
   font-weight: 700;
 }
 
+@media (min-width: 36rem) {
+  .signup-row {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .signup-row input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .signup-row button {
+    flex: 0 0 auto;
+  }
+}
+
 @media (max-width: 36rem) {
   .header-inner {
     justify-content: center;
@@ -820,10 +1001,12 @@ body.page-game {
     padding: 3.2rem 0 3.6rem;
   }
 
-  .game-card a {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+  .game-card {
     padding: 1.35rem 1.5rem;
+  }
+
+  .card-feature-link {
+    margin-bottom: 1.25rem;
   }
 
   .game-card .card-icon {
@@ -858,8 +1041,8 @@ body.page-game {
     scroll-behavior: auto;
   }
 
-  .game-card a,
-  .game-card a:hover {
+  .game-card,
+  .game-card:hover {
     transition: none;
     transform: none;
   }
@@ -875,7 +1058,7 @@ body.page-game {
   .site-footer,
   .contact-band,
   .game-main,
-  .game-card a {
+  .game-card {
     background: #fff !important;
     color: #1a1a1a !important;
     box-shadow: none !important;
